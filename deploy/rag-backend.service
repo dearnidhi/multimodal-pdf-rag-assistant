@@ -1,0 +1,34 @@
+# systemd unit for the FastAPI backend.
+#
+# Install:
+#   sudo cp deploy/rag-backend.service /etc/systemd/system/rag-backend.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now rag-backend
+#
+# Logs:
+#   sudo journalctl -u rag-backend -f
+#
+# NOTE: edit User=, WorkingDirectory= and the venv path below to match where
+# you actually deployed the repo on the server.
+
+[Unit]
+Description=Plant Document RAG Chatbot - FastAPI backend
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/plant-document-rag-chatbot/backend
+EnvironmentFile=/opt/plant-document-rag-chatbot/backend/.env
+# Bound to 127.0.0.1, not 0.0.0.0 — only nginx (below) talks to it directly;
+# it is never exposed to the internet on its own port.
+ExecStart=/opt/plant-document-rag-chatbot/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=5
+
+# ENGINE state (uploaded PDF's chunks/embeddings/bm25 index) lives in-process,
+# so --workers must stay at 1 — see the comment at the top of backend/app.py.
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+
+numpy>=1.26
+Pillow>=10,<12
+
+PyMuPDF>=1.24
+pdfplumber>=0.11
+
+rank-bm25>=0.2
+requests>=2.31
+python-dotenv>=1.0
+anthropic>=0.40
+
+# OCR — recovers text/numbers baked into image-based tables/charts. Requires
+# the Tesseract-OCR engine itself to be installed separately (not via pip):
+# https://github.com/UB-Mannheim/tesseract/wiki
+pytesseract>=0.3
