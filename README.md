@@ -1,7 +1,7 @@
 # plant-document-rag-chatbot
 
 PDF document Q&A chatbot for plant engineering documents. Upload a PDF and
-ask questions — the backend extracts its text, tables, images, and diagrams,
+ask questions - the backend extracts its text, tables, images, and diagrams,
 indexes them with hybrid (keyword + semantic) search, and answers strictly
 from that document's content, with page citations. Explicitly grounded: if
 something isn't in the document, it says so instead of guessing.
@@ -18,16 +18,16 @@ frontend/  (React + Vite + TypeScript)  →  HTTP  →  backend/ (FastAPI)
                           (text/tables/images)    BM25 + Cohere      Groq → OpenRouter
                                     │                rerank          free models → HF
                                     │
-                          Tesseract OCR (local) — recovers text baked
+                          Tesseract OCR (local) - recovers text baked
                           into image-based tables/charts
                                     │
-                          OpenRouter free vision models — image/diagram
+                          OpenRouter free vision models - image/diagram
                           captioning
                                     │
                           SQLite (chat_logs.db) + pickle cache (engine_cache.pkl)
 ```
 
-Runs entirely on **free-tier cloud APIs by default — no billing required**.
+Runs entirely on **free-tier cloud APIs by default - no billing required**.
 See [Cost](#cost) below.
 
 ## Requirements
@@ -36,9 +36,9 @@ See [Cost](#cost) below.
 - Node.js 18+ / npm
 - [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki) installed
   and on `PATH` (Windows: winget install `UB-Mannheim.TesseractOCR`; Linux:
-  `apt-get install tesseract-ocr`) — optional but recommended; without it,
+  `apt-get install tesseract-ocr`) - optional but recommended; without it,
   text embedded inside image-based tables/charts won't be recovered.
-- API keys (see [Configuration](#configuration)) — all from providers with a
+- API keys (see [Configuration](#configuration)) - all from providers with a
   genuinely free tier.
 
 ## Setup
@@ -51,11 +51,11 @@ python -m venv ../venv          # if not already created
 ../venv/Scripts/activate        # Windows; use ../venv/bin/activate on Linux/macOS
 pip install -r requirements.txt
 python app.py                   # starts on http://localhost:8000
-# or for production (single worker — see note in app.py):
+# or for production (single worker - see note in app.py):
 # uvicorn app:app --host 0.0.0.0 --port 8000 --workers 1
 ```
 
-Create `backend/.env` with your API keys — see [Configuration](#configuration).
+Create `backend/.env` with your API keys - see [Configuration](#configuration).
 
 ### Frontend (React + Vite)
 
@@ -82,9 +82,9 @@ Environment variables, set in `backend/.env`:
 | `GROQ_API_KEY` | Yes | Primary LLM answering (free tier) |
 | `OPENROUTER_API_KEY` | Yes | LLM fallback + image captioning (both via free `:free` models) |
 | `HF_TOKEN` / `HF_TOKEN_BACKUP` | Optional | Last-resort LLM fallback |
-| `ANTHROPIC_API_KEY` | Optional, paid | Claude as primary LLM — see below |
-| `REPLICATE_API_TOKEN` | Optional, paid | Captioning fallback if free vision models fail — see below |
-| `ENABLE_PAID_PROVIDERS` | Optional | Set `true` to enable Claude and Replicate above. **Default: unset/false — the app never spends money.** |
+| `ANTHROPIC_API_KEY` | Optional, paid | Claude as primary LLM - see below |
+| `REPLICATE_API_TOKEN` | Optional, paid | Captioning fallback if free vision models fail - see below |
+| `ENABLE_PAID_PROVIDERS` | Optional | Set `true` to enable Claude and Replicate above. **Default: unset/false - the app never spends money.** |
 | `MAX_UPLOAD_MB` | Optional | Upload size cap in MB (default 4096 = 4GB) |
 | `TESSERACT_CMD` | Optional | Explicit path to `tesseract.exe`, if not on `PATH` |
 
@@ -102,7 +102,7 @@ By default, every component runs on a free tier:
 Claude (Anthropic) and Replicate are both paid and **disabled unless you set
 `ENABLE_PAID_PROVIDERS=true`**. Note OpenRouter's free models are capped to a
 small daily quota unless the account has a small one-time balance added
-(requests themselves stay $0 either way — see OpenRouter's docs on
+(requests themselves stay $0 either way - see OpenRouter's docs on
 `free-models-per-day`).
 
 ## API endpoints (backend)
@@ -119,7 +119,7 @@ small daily quota unless the account has a small one-time balance added
 ## Known limitations
 
 - **Single document, single tenant**: the backend holds one PDF's index in
-  memory, shared globally. Uploading a new PDF replaces it for everyone —
+  memory, shared globally. Uploading a new PDF replaces it for everyone -
   there's no per-user session or multi-document library.
 - **No authentication**: anyone who can reach the URL can upload and chat.
 - Intended for a trusted, internal deployment as-is; see
